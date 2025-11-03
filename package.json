@@ -9,7 +9,7 @@
   "scripts": {
     "build": "node bin/dociql -l eevee.png config.yml",
     "publish": "node bin/dociql -l eevee.png -t docs config.yml",
-    "test": "nyc --lines 85 --reporter=lcovonly --reporter=text-summary mocha && node bin/dociql -l eevee.png config.yml",
+    "test": "c8 --lines 85 --reporter=lcovonly --reporter=text-summary mocha && node bin/dociql -l eevee.png config.yml",
     "develop": "dociql -d",
     "start": "dociql -s"
   },
@@ -64,15 +64,14 @@
     "json-stable-stringify": "1.0.1",
     "lodash": "4.17.21",
     "marked": "0.8.2",
-    "node-sass": "6.0.1",
+    "sass": "^1.0.0",
     "sync-request": "6.1.0",
     "tmp": "0.2.1",
     "trace": "3.1.1"
   },
   "devDependencies": {
+    "c8": "^8.0.0",
     "chai": "4.3.6",
-    "codecov": "3.8.2",
-    "mocha": "8.4.0",
-    "nyc": "14.1.1"
+    "mocha": "8.4.0"
   }
 }
